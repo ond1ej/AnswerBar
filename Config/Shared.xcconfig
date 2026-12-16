@@ -1,0 +1,19 @@
+// Shared build settings for all AnswerBar targets.
+
+MARKETING_VERSION = 1.2.1
+CURRENT_PROJECT_VERSION = 5
+MACOSX_DEPLOYMENT_TARGET = 14.0
+SWIFT_VERSION = 6.0
+ANSWERBAR_BUNDLE_ID = app.answerbar.mac
+
+// Signing. Defaults to ad-hoc signing so anyone can build; a stable identity can be set in
+// Signing.local.xcconfig (git-ignored). Ad-hoc builds lose Screen Recording permission on
+// every rebuild because their code signature changes.
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+PROVISIONING_PROFILE_SPECIFIER =
+ENABLE_HARDENED_RUNTIME = YES
+OTHER_CODE_SIGN_FLAGS = --timestamp=none
+
+#include? "Signing.local.xcconfig"

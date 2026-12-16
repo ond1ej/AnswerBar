@@ -1,0 +1,89 @@
+# XcodeGen spec — the Xcode project is generated from this file (see DEVELOPMENT.md):
+#   xcodegen generate
+name: AnswerBar
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+configFiles:
+  Debug: Config/Shared.xcconfig
+  Release: Config/Shared.xcconfig
+packages:
+  AnswerBarKit:
+    path: Packages/AnswerBarKit
+targets:
+  AnswerBar:
+    type: application
+    platform: macOS
+    sources:
+      - path: AnswerBar
+    dependencies:
+      - package: AnswerBarKit
+    settings:
+      base:
+        PRODUCT_NAME: AnswerBar
+        PRODUCT_BUNDLE_IDENTIFIER: $(ANSWERBAR_BUNDLE_ID)
+        INFOPLIST_FILE: AnswerBar/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: AnswerBar/Resources/AnswerBar.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+        SWIFT_STRICT_CONCURRENCY: complete
+        ENABLE_APP_SANDBOX: YES
+        DEAD_CODE_STRIPPING: YES
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+        COMBINE_HIDPI_IMAGES: YES
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+        Release:
+          SWIFT_COMPILATION_MODE: wholemodule
+          SWIFT_OPTIMIZATION_LEVEL: -O
+  AnswerBarTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/AnswerBarTests
+    dependencies:
+      - target: AnswerBar
+      - package: AnswerBarKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(ANSWERBAR_BUNDLE_ID).tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/AnswerBar.app/Contents/MacOS/AnswerBar"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        SWIFT_APPROACHABLE_CONCURRENCY: YES
+  AnswerBarUITests:
+    type: bundle.ui-testing
+    platform: macOS
+    sources:
+      - path: UITests/AnswerBarUITests
+    dependencies:
+      - target: AnswerBar
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(ANSWERBAR_BUNDLE_ID).uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: AnswerBar
+schemes:
+  AnswerBar:
+    build:
+      targets:
+        AnswerBar: all
+        AnswerBarTests: [test]
+        AnswerBarUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - name: AnswerBarTests
+        - name: AnswerBarUITests
+          skipped: false
+    archive:
+      config: Release
